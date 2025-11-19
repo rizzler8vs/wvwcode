@@ -1,0 +1,10 @@
+services:
+  wvwdb:
+    container_name: wvw-db
+    image: mysql:8.0-bookworm
+    ports:
+      - 3306:3306
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+    volumes:
+      - ./../../sql:/docker-entrypoint-initdb.d
